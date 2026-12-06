@@ -106,6 +106,8 @@ EDGE_TYPE_MAP = {
 | `source_description` | `edd capture` | |
 | order | ascending by file name, one `await` at a time | Graphiti requires sequential episodes |
 | `source` | `EpisodeType.json` | structured input for a 7B model |
+| extractor | `edd-qwen2.5:7b` from `_graph.Modelfile`: 16k context; answers capped at 4096 tokens | at Ollama's default 4096 context, answers were cut off |
+| `custom_extraction_instructions` | `EXTRACTION_RULES` in `sync.py`: English only, names spelled as in the episode | qwen2.5 wrote a fact in Chinese on the first sync |
 | `episode_body` | **the owner's design**, within the rules below | |
 | on failure | log the path and error to `stages/03_sync/output/sync-report.md`, continue | next run retries it |
 | check | sorted capture count equals episode count in group `edd` | `gate.py` |
@@ -129,3 +131,4 @@ Rebuild: delete `_graph/edd.rl`, rerun sync. Nothing is lost, and a rebuild pick
 - A note edit after sync reaches the graph only on the next rebuild. Rebuild after any batch of corrections.
 - Rule 5 rewrites a superseded line as `now X (previously Y)`. On rebuild, the old capture loses that line, so the graph sees the change once, in the newer episode.
 - Sort quality caps graph quality. The owner's read of `sort-report.md` is the only check before sync.
+- The 7B extractor drops and garbles facts. First measured run (21 facts, 2026-12-06): 15 right, 2 wrong edges, 4 missing; edge names are free-form (one came back misspelled as `VOCIE_DUBS`). The files stay the answer; check new facts with `retrieve.py entity` after a sync.

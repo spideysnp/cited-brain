@@ -2,7 +2,8 @@
 
 Nothing here decides what a fact means. Configuration comes from _graph/.env (gitignored):
     EDD_LLM_URL      default http://localhost:11434/v1   (Ollama's OpenAI-compatible endpoint)
-    EDD_LLM_MODEL    default qwen2.5:7b
+    EDD_LLM_MODEL    default edd-qwen2.5:7b  (qwen2.5:7b with a 16k context; see _graph.Modelfile)
+    EDD_LLM_MAX_TOKENS default 4096       (cap per answer, so a runaway answer cannot fill the context)
     EDD_EMBED_MODEL  default nomic-embed-text
     EDD_EMBED_DIM    default 768
     EDD_OUTPUT_MODE  default json_schema  (constrained decoding; json_object only if Ollama refuses it)
@@ -106,9 +107,10 @@ async def connect(driver=None, llm=None, embedder=None):
     load_env()
     url = os.environ.get("EDD_LLM_URL", "http://localhost:11434/v1")
     if llm is None:
-        model = os.environ.get("EDD_LLM_MODEL", "qwen2.5:7b")
+        model = os.environ.get("EDD_LLM_MODEL", "edd-qwen2.5:7b")
         llm = OpenAIGenericClient(
             LLMConfig(api_key="ollama", model=model, small_model=model, base_url=url),
+            max_tokens=int(os.environ.get("EDD_LLM_MAX_TOKENS", "4096")),   # Graphiti's default is 16384
             structured_output_mode=os.environ.get("EDD_OUTPUT_MODE", "json_schema"),
         )
     if embedder is None:

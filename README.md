@@ -12,7 +12,7 @@ A personal second brain built as an ICM workspace: folder structure is the agent
 ## Graph setup on a Mac (once)
 Run from Terminal, one line at a time:
 1. `brew install uv ollama gitleaks`
-2. `brew services start ollama`, then `ollama pull qwen2.5:7b` and `ollama pull nomic-embed-text`
+2. `brew services start ollama`, then `ollama pull qwen2.5:7b` and `ollama pull nomic-embed-text`, then `ollama create edd-qwen2.5:7b -f _graph.Modelfile` (the same model with a 16k context; the 4096 default cuts extraction short)
 3. `cd ~/Documents/sandbox/edd` (unzip edd.zip into `~/Documents/sandbox/`)
 4. `git init` (skip if it is already a repo), then `git config core.hooksPath .githooks`
 5. `uv sync` creates `.venv/` with Python 3.12 and the pinned packages from `uv.lock`
@@ -20,7 +20,7 @@ Run from Terminal, one line at a time:
 
 ## Run
 - `uv run python -I _tools/sync.py --dry-run` prints each episode; check them first
-- `uv run python -I _tools/sync.py` loads them; about a minute per capture on a 7B model (unmeasured)
+- `uv run python -I _tools/sync.py` loads them; a 21-fact capture took 217 s on a 16 GB M3 (2026-12-06)
 - `uv run python -I _tools/gate.py` must print no "missing" lines
 - `uv run python -I _tools/retrieve.py ask "where do I lift"`
 - If sync fails with a response_format error: set `EDD_OUTPUT_MODE=json_object` in `_graph/.env`

@@ -26,6 +26,12 @@ TAG = re.compile(r"^-\s*(\[[a-z]+\]\s*)?")                    # leading "- [stat
 NOW_PREV = re.compile(r"^now (?P<now>.+?) \(previously (?P<prev>.+)\)$", re.I)
 OWNER = re.compile(r"\bthe owner\b", re.I)                    # "the owner's" -> "owner's"
 
+# Added to every Graphiti extraction prompt. qwen2.5 wrote facts in Chinese on the first real sync.
+EXTRACTION_RULES = (
+    "Write every entity name, summary and fact in English. "
+    "Spell names exactly as the episode spells them."
+)
+
 
 def note_meta(note_rel):
     """Title subject and section for every line of one note: (subject, type, {line: section})."""
@@ -133,6 +139,7 @@ async def run(g, dry_run, EpisodeType):
                 source_description="edd capture", reference_time=eg.capture_time(path),
                 group_id=eg.GROUP_ID, entity_types=ENTITY_TYPES,
                 edge_types=EDGE_TYPES, edge_type_map=EDGE_TYPE_MAP,
+                custom_extraction_instructions=EXTRACTION_RULES,
             )
             synced.append(name)
         except Exception as err:  # log, keep going: a failure must be counted, never swallowed
