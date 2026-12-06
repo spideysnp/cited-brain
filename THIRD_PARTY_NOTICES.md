@@ -1,0 +1,35 @@
+# Third-party notices
+
+edd includes code from other projects. Each keeps its own licence, reproduced below.
+
+## icm-architect
+
+- Source: https://github.com/RinDig/icm-architect, commit `8bc2f5610d3843b3ffa31a142effe6b6337fef3c`
+- Licence: MIT (SPDX: `MIT`)
+- Copyright: (c) 2026 Jake Van Clief
+- Copied unmodified: `_tools/index.py`, `_tools/links.py`, `_tools/viz.py`
+- The workspace layout (stages, `CONTEXT.md` files, templates) follows its methodology.
+
+```text
+MIT License
+
+Copyright (c) 2026 Jake Van Clief
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

@@ -1,0 +1,50 @@
+name: Idea
+description: Propose a change to a stage, the schema or a tool
+title: "feat: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Never paste captures, notes, personal details or secrets. Describe the problem in general terms.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where
+      options:
+        - 01_capture
+        - 02_sort
+        - 03_sync (sync.py, gate.py)
+        - retrieve.py
+        - graph schema
+        - index.py, links.py or viz.py
+        - setup or docs
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What can edd not do today, or what does it do badly?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Adds no dependency, or the new dependency was checked for telemetry.
+          required: true
+        - label: This issue holds no captures, notes, personal details or secrets.
+          required: true

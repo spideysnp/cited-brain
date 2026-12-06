@@ -1,0 +1,8 @@
+#!/bin/sh
+# Block a commit that stages a secret. Enable once per clone:  git config core.hooksPath .githooks
+# Needs gitleaks 8.19 or later on PATH (brew install gitleaks).
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks not found; install it or the commit is unscanned" >&2
+  exit 1
+fi
+exec gitleaks git --pre-commit --staged --redact --verbose
