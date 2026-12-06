@@ -1,5 +1,5 @@
 ---
-status: new
+status: sorted
 captured: 2026-12-06
 description: sample facts written by Claude at the owner's request, not the owner's own words
 ---
