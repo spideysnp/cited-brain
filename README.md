@@ -9,7 +9,7 @@ A second brain in plain markdown, with a local graph that traces every answer ba
 ![Telemetry off](https://img.shields.io/badge/telemetry-off-555555)
 [![License MIT](https://img.shields.io/badge/license-MIT-7fcff5)](LICENSE)
 
-edd is the owner's second brain. The owner talks; an agent saves the words verbatim as a capture, then files each fact as one line in a linked markdown note that cites the capture. A local graph indexes the notes for questions that span people, areas and time: Graphiti extracts entities and facts with a 7B model in Ollama and stores them in one embedded Relate file. Every graph fact points to its episode, and every episode to its capture, so each answer traces to what the owner said. The files are canonical. The graph can be deleted and rebuilt at any time, and nothing leaves the machine.
+edd is the owner's second brain. The owner talks; an agent saves the words verbatim as a capture, then files each fact as one line in a linked markdown note that cites the capture. A local graph indexes the notes for questions that span people, areas and time: Graphiti extracts entities and facts with a 7B model in Ollama and stores them in one file through [Relate](https://github.com/relatedb/relate), Neo4j's embedded graph database. Every graph fact points to its episode, and every episode to its capture, so each answer traces to what the owner said. The files are canonical. The graph can be deleted and rebuilt at any time, and nothing leaves the machine.
 
 **Status:** the first measured sync, on a 21-fact sample capture, kept 15 facts right, 2 wrong and 4 missing. On 10 test questions, `retrieve.py ask` answered 5 fully against 10 for the shelf indexes. See [Status](#status).
 
@@ -22,6 +22,7 @@ Requirements:
 - macOS on Apple silicon, tested on a 16 GB M3. Ollama runs natively: inside Docker on a Mac it cannot use the GPU.
 - [Homebrew](https://brew.sh), [uv](https://docs.astral.sh/uv/) (uv installs Python 3.12 if the machine lacks it), [Ollama](https://ollama.com), and [gitleaks](https://github.com/gitleaks/gitleaks) 8.19 or later
 - [GitHub CLI](https://cli.github.com) signed in with `gh auth login`, since the repository is private
+- No Neo4j server, Docker or Java: Relate runs inside Python and keeps the graph in `_graph/edd.rl`
 
 ```bash
 brew install uv ollama gitleaks gh
@@ -60,7 +61,7 @@ flowchart LR
     notes -->|"sync.py"| episode["03_sync<br/>one JSON episode per capture"]
     episode --> graphiti["Graphiti"]
     graphiti <-->|"extract and embed"| ollama["Ollama<br/>edd-qwen2.5:7b<br/>nomic-embed-text"]
-    graphiti --> relate[("_graph/edd.rl<br/>Relate file")]
+    graphiti -->|"Cypher"| relate[("_graph/edd.rl<br/>Relate by Neo4j")]
     relate -->|"retrieve.py"| answer["Answer<br/>fact, episode, capture"]
     notes -->|"shelf _index.md"| answer
 ```
@@ -147,7 +148,7 @@ Every graph miss traces to extraction: a fact never extracted, or a false fact r
 - A note edit reaches the graph only on the next rebuild.
 - Edge invalidation on `now X (previously Y)` is untested.
 - Private captures never reach the graph.
-- Relate 1.0 is weeks old. Versions stay pinned; expect API changes before 2.0.
+- Relate 1.0 is weeks old. Versions stay pinned; expect API changes before 2.0. The fallback is a Neo4j 5.26 or later server through Graphiti's Neo4j driver.
 
 ## Usage
 
