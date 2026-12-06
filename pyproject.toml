@@ -3,6 +3,8 @@ name = "edd"
 version = "0.1.0"
 description = "Second brain: ICM workspace with a Graphiti retrieval layer"
 requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = [
     "graphiti-core[relate]==0.32.1",
     "relate-db==1.0.1",

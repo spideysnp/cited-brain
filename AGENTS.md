@@ -18,7 +18,7 @@ edd is the owner's second brain. Everything the owner says is captured verbatim,
 | `_tools/` | `index.py`, `links.py`, `viz.py`; graph: `sync.py`, `gate.py`, `retrieve.py` |
 | `_graph/` | gitignored; the graph file and `.env`. Never read or edit by hand |
 | `_private/` | gitignored; never pushed |
-| `THIRD_PARTY_NOTICES.md` | source and licence of copied code |
+| `THIRD_PARTY_NOTICES.md` | source and license of copied code |
 
 ## Route by what just happened
 
@@ -49,4 +49,4 @@ Follow current open-source practice. Push only when the owner says so.
 - An AI-written commit ends with a `Co-Authored-By:` trailer naming the model.
 - Never skip hooks (`--no-verify`). The gitleaks pre-commit hook scans every commit.
 - New Python: type hints, a pytest test for new logic, dependencies pinned in `uv.lock`. Check any new dependency for telemetry first.
-- Copied code keeps its licence: record source, commit and licence text in `THIRD_PARTY_NOTICES.md`.
+- Copied code keeps its license: record source, commit and license text in `THIRD_PARTY_NOTICES.md`.

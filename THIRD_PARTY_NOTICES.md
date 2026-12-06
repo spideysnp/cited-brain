@@ -1,11 +1,11 @@
 # Third-party notices
 
-edd includes code from other projects. Each keeps its own licence, reproduced below.
+edd includes code from other projects. Each keeps its own license, reproduced below.
 
 ## icm-architect
 
 - Source: https://github.com/RinDig/icm-architect, commit `8bc2f5610d3843b3ffa31a142effe6b6337fef3c`
-- Licence: MIT (SPDX: `MIT`)
+- License: MIT (SPDX: `MIT`)
 - Copyright: (c) 2026 Jake Van Clief
 - Copied unmodified: `_tools/index.py`, `_tools/links.py`, `_tools/viz.py`
 - The workspace layout (stages, `CONTEXT.md` files, templates) follows its methodology.

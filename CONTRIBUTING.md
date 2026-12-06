@@ -28,5 +28,5 @@ edd is a private repo with one owner. This guide is for the owner and anyone, hu
 ## Issues
 Use the forms under **New issue**. Never paste captures, notes, personal details or secrets into an issue. Paste the command, its error output and versions instead.
 
-## Licence
-edd has no licence of its own yet. Copied code keeps its own licence, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+## License
+edd is licensed under MIT; see [LICENSE](LICENSE). A contribution falls under the same license. Copied code keeps its own license, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
