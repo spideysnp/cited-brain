@@ -25,5 +25,3 @@ Adventure Time: Distant Lands is a spin-off on HBO Max -> topics/adventure-time.
 Adventure Time: Fionna and Cake is a spin-off on Max that follows Simon Petrikov -> topics/adventure-time.md
 
 Needs the owner: none.
-
-Private captures sorted this run: 1. Their report is in `_private/sort-report.md`.

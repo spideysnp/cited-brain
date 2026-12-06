@@ -13,7 +13,7 @@ edd is the owner's second brain. The owner talks; an agent saves the words verba
 
 **Status:** the first measured sync, on a 21-fact sample capture, kept 15 facts right, 2 wrong and 4 missing. On 10 test questions, `retrieve.py ask` answered 5 fully against 10 for the shelf indexes. See [Status](#status).
 
-Version 0.1.0, personal prototype, private repository.
+Version 0.1.0, personal prototype. This repository holds the engine and one sample capture; keep your own notes in a private copy, as [Your notes](#your-notes) shows.
 
 ## Quickstart
 
@@ -21,16 +21,15 @@ Requirements:
 
 - macOS on Apple silicon, tested on a 16 GB M3. Ollama runs natively: inside Docker on a Mac it cannot use the GPU.
 - [Homebrew](https://brew.sh), [uv](https://docs.astral.sh/uv/) (uv installs Python 3.12 if the machine lacks it), [Ollama](https://ollama.com), and [gitleaks](https://github.com/gitleaks/gitleaks) 8.19 or later
-- [GitHub CLI](https://cli.github.com) signed in with `gh auth login`, since the repository is private
 - No Neo4j server, Docker or Java: Relate runs inside Python and keeps the graph in `_graph/edd.rl`
 
 ```bash
-brew install uv ollama gitleaks gh
+brew install uv ollama gitleaks
 brew services start ollama
 ollama pull qwen2.5:7b
 ollama pull nomic-embed-text
-gh repo clone spideysnp/edd ~/Documents/sandbox/edd
-cd ~/Documents/sandbox/edd
+git clone https://github.com/spideysnp/edd.git
+cd edd
 ollama create edd-qwen2.5:7b -f _graph.Modelfile
 git config core.hooksPath .githooks
 uv sync
@@ -38,6 +37,22 @@ uv run python -I _tools/sync.py --dry-run
 ```
 
 `ollama create` builds `edd-qwen2.5:7b`, the same model with a 16k context; at Ollama's default 4096 tokens, extraction answers get cut off. `core.hooksPath` turns on the secret scan for every commit. `uv sync` creates `.venv/` with the versions pinned in `uv.lock`. The dry run prints each episode without touching the graph. To change models, `mkdir -p _graph && cp _graph.env.example _graph/.env` and edit the copy.
+
+## Your notes
+
+This repository is public, so it holds no one's real notes. Keep your captures and notes in a private copy that shares this history, so engine updates still merge. Do not use the Fork button: a fork of a public repository cannot be private.
+
+```bash
+gh repo create edd-notes --private
+git clone --bare https://github.com/spideysnp/edd.git
+git -C edd.git push --mirror https://github.com/YOU/edd-notes.git
+rm -rf edd.git
+git clone https://github.com/YOU/edd-notes.git
+cd edd-notes
+git remote add engine https://github.com/spideysnp/edd.git
+```
+
+Replace `YOU` with your GitHub user. Pull engine updates with `git pull engine main`, and never push the private copy to `engine`. To drop the sample from your graph, delete `topics/adventure-time.md` and its capture, then rebuild.
 
 ## Use
 
@@ -234,7 +249,9 @@ The time zone (America/Chicago) and the graph partition (`edd`) live in code. Gr
 - Passwords, API keys, ID numbers, and card or bank account numbers are never stored ([_shared/rules.md](_shared/rules.md)).
 - The gitleaks pre-commit hook scans every commit. Never pass `--no-verify`.
 - Both models run in local Ollama. Graphiti reports usage by default; `_tools/edd_graph.py` forces it off before Graphiti loads. Relate showed no telemetry in a scan of its package.
+- This repository is public. Real captures and notes belong in a private copy ([Your notes](#your-notes)).
 - Commits use the GitHub noreply email. Push only when the owner says so.
+- Report a security problem through [SECURITY.md](SECURITY.md), not a public issue.
 
 ## Project layout
 
@@ -274,7 +291,7 @@ No test suite or CI exists yet. pytest arrives with the first test: `uv add --de
 
 ## Contributing
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before a change. Commit messages follow Conventional Commits; the rules sit in [AGENTS.md](AGENTS.md#commits-and-code). Issues use the bug and idea forms in `.github/ISSUE_TEMPLATE/`. Never paste captures, notes or personal details into an issue.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before a change. Commit messages follow Conventional Commits; the rules sit in [AGENTS.md](AGENTS.md#commits-and-code). Issues use the bug and idea forms in `.github/ISSUE_TEMPLATE/`. Never paste captures, notes or personal details into an issue. Report security problems through [SECURITY.md](SECURITY.md), not through public issues.
 
 ## Credit
 
