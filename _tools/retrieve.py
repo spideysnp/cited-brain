@@ -95,8 +95,13 @@ async def history(driver, name):
 async def provenance(driver, edge_uuid):
     """Which captures produced one fact, and which note lines cite them."""
     from graphiti_core.edges import EntityEdge
+    from graphiti_core.errors import EdgeNotFoundError
 
-    edge = await EntityEdge.get_by_uuid(driver, edge_uuid)
+    try:
+        edge = await EntityEdge.get_by_uuid(driver, edge_uuid)
+    except EdgeNotFoundError:
+        print("no edge with that id")
+        return 1
     print(f"fact: {edge.fact}")
     for cap in await captures_of(driver, edge):
         print(f"capture: {cap}")
@@ -121,10 +126,10 @@ async def main(argv):
         return 0
     driver = await eg.open_driver()
     try:
-        await {"entity": entity, "history": history, "provenance": provenance}[cmd](driver, arg)
+        code = await {"entity": entity, "history": history, "provenance": provenance}[cmd](driver, arg)
     finally:
         await driver.close()
-    return 0
+    return code or 0
 
 
 if __name__ == "__main__":

@@ -203,8 +203,10 @@ If sync fails with a `response_format` error, set `CITED_BRAIN_OUTPUT_MODE=json_
 |---|---|---|---|
 | `sync.py` | every capture synced | a capture failed; `sync-report.md` lists it and the next run retries | |
 | `gate.py` | counts match | a missing, orphan or doubled episode, or no graph | |
-| `retrieve.py` | done | no graph yet | wrong arguments |
+| `retrieve.py` | done | no graph yet, or no edge with that id | wrong arguments |
 | `links.py` | no broken links | broken links listed | |
+
+`retrieve.py entity` and `history` print "no entity named ..." and exit 0 when nothing matches. Apart from a missing graph, only an unknown `provenance` id exits 1.
 
 </details>
 
