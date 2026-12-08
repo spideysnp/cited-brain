@@ -38,6 +38,20 @@ uv run python -I _tools/sync.py --dry-run
 
 `ollama create` builds `cited-brain-qwen2.5:7b`, the same model with a 16k context; at Ollama's default 4096 tokens, extraction answers get cut off. `core.hooksPath` turns on the secret scan for every commit. `uv sync` creates `.venv/` with the versions pinned in `uv.lock`. The dry run prints each episode without touching the graph. To change models, `mkdir -p _graph && cp _graph.env.example _graph/.env` and edit the copy.
 
+The clone URL and `cd cited-brain` assume the GitHub repository is named `spideysnp/cited-brain`.
+
+### After the rename from edd
+
+A checkout that predates the rename from `edd` needs a new model name and a fresh graph, because the group id changed:
+
+```bash
+ollama create cited-brain-qwen2.5:7b -f _graph.Modelfile
+uv sync
+rm -f _graph/cited-brain.rl && uv run python -I _tools/sync.py
+uv run python -I _tools/gate.py
+uv run python -I _tools/retrieve.py entity "Simon Petrikov"   # prints facts with capture paths
+```
+
 ## Your notes
 
 This repository is public, so it holds no one's real notes. Keep your captures and notes in a private copy that shares this history, so engine updates still merge. Do not use the Fork button: a fork of a public repository cannot be private.
