@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only retrieval over the cited-brain graph. Four fixed queries; no free-form Cypher.
+"""Retrieval over the cited-brain graph that never writes facts. Four fixed queries; no free-form Cypher.
 
     uv run python -I _tools/retrieve.py ask "what is my job search status"
     uv run python -I _tools/retrieve.py entity sam

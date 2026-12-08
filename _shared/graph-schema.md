@@ -33,7 +33,7 @@ Targets graphiti-core[relate] 0.32.1 and relate-db 1.0.1. Field names below were
 | `CONCERNS` | Area -> Topic | none | job-search CONCERNS data-engineering |
 
 - Preferences, habits and opinions get no edge type. They become `RELATES_TO` edges whose `fact` text carries the meaning, e.g. "owner lifts Mon/Wed/Fri".
-- Graphiti renames an edge that breaks its signature to `RELATES_TO`. Sync runs with `strict_edge_types=False`, so nothing is silently dropped.
+- Graphiti renames an edge that breaks its signature to `RELATES_TO`. Off-signature edges are renamed, never dropped.
 - Time lives on edges, set by Graphiti: `valid_at`, `invalid_at`, `expired_at`. Do not add date attributes for supersession.
 
 ## Definitions (passed to `add_episode`)

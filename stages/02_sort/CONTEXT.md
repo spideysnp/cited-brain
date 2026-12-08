@@ -21,7 +21,7 @@ Do NOT load: sorted captures, notes the indexes do not point to for this capture
 6. If no shelf fits, put the fact in `output/sort-report.md` under "Needs the owner" and ask.
 7. Set the capture's `status: sorted`. Edit nothing else in the capture.
 8. Write `output/sort-report.md`: one line per fact, `fact -> note`.
-9. Run `python -I _tools/index.py areas people topics stages/01_capture/output`, then `python -I _tools/links.py`. Fix any broken link before the check.
+9. Run `uv run python -I _tools/index.py areas people topics stages/01_capture/output`, then `uv run python -I _tools/links.py`. Fix any broken link before the check.
 
 ## Outputs
 - edited or new notes -> `../../areas/`, `../../people/`, `../../topics/`

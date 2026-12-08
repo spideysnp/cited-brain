@@ -9,7 +9,7 @@ A second brain in plain markdown, with a local graph that traces every answer ba
 ![Telemetry off](https://img.shields.io/badge/telemetry-off-555555)
 [![License MIT](https://img.shields.io/badge/license-MIT-7fcff5)](LICENSE)
 
-cited-brain is the owner's second brain. The owner talks; an agent saves the words verbatim as a capture, then files each fact as one line in a linked markdown note that cites the capture. A local graph indexes the notes for questions that span people, areas and time: Graphiti extracts entities and facts with a 7B model in Ollama and stores them in one file through [Relate](https://github.com/relatedb/relate), Neo4j's embedded graph database. Every graph fact points to its episode, and every episode to its capture, so each answer traces to what the owner said. The files are canonical. The graph can be deleted and rebuilt at any time, and nothing leaves the machine.
+cited-brain is the owner's second brain. The owner talks; an agent saves the words verbatim as a capture, then files each fact as one line in a linked markdown note that cites the capture. A local graph indexes the notes for questions that span people, areas and time: Graphiti extracts entities and facts with a 7B model in Ollama and stores them in one file through [Relate](https://github.com/relatedb/relate), an experimental Neo4j Labs embedded graph database. Every graph fact points to its episode, and every episode to its capture, so each answer traces to what the owner said. The files are canonical. The graph can be deleted and rebuilt at any time, and nothing leaves the machine.
 
 **Status:** the first measured sync, on a 21-fact sample capture, kept 15 facts right, 2 wrong and 4 missing. On 10 test questions, `retrieve.py ask` answered 5 fully against 10 for the shelf indexes. See [Status](#status).
 
@@ -52,7 +52,7 @@ cd cited-brain-notes
 git remote add engine https://github.com/spideysnp/cited-brain.git
 ```
 
-Replace `YOU` with your GitHub user. Pull engine updates with `git pull engine main`, and never push the private copy to `engine`. To drop the sample from your graph, delete `topics/adventure-time.md` and its capture, then rebuild.
+Replace `YOU` with your GitHub user. Pull engine updates with `git pull engine main`, and never push the private copy to `engine`. To drop the sample from your graph, delete `topics/adventure-time.md` and its capture, run `uv run python -I _tools/index.py topics stages/01_capture/output`, then rebuild.
 
 ## Use
 
@@ -121,7 +121,7 @@ Anything else stays a plain entity with a free-form relation name.
 |---|---|
 | `sync.py` | One episode per sorted capture, added oldest first; `--dry-run` prints the episodes |
 | `gate.py` | Checks one episode per cited sorted capture, and nothing else in the graph |
-| `retrieve.py` | Four fixed read-only queries: `ask`, `entity`, `history`, `provenance`. No model-written Cypher |
+| `retrieve.py` | Four fixed queries that never write facts: `ask`, `entity`, `history`, `provenance`. No model-written Cypher |
 | `cited_brain_graph.py` | Paths, Chicago time, the Ollama and Relate connection, telemetry off |
 | `schema.py` | Graph types as Pydantic models |
 | `index.py` | Writes `_index.md` for a folder |
@@ -141,6 +141,8 @@ One sample capture of 21 Adventure Time facts, written by Claude at the owner's 
 | Facts right, wrong, missing | 1, 0, 20 | 15, 2, 4 |
 | Time | 443 s | 217 s |
 | `gate.py` | pass | pass |
+
+The facts row scores the 21 source facts, not edges. One fact can become more than one edge, so the 19 edges exceed the 17 facts judged right or wrong.
 
 Ollama served `qwen2.5:7b` with a 4096-token context. Graphiti's prompts run about 2,500 tokens and allow 16,384-token answers, so one answer filled the window and Ollama discarded the instructions. The fix: `_graph.Modelfile` sets a 16k context, `CITED_BRAIN_LLM_MAX_TOKENS` caps each answer at 4096, and `EXTRACTION_RULES` asks for English.
 
@@ -163,7 +165,7 @@ Every graph miss traces to extraction: a fact never extracted, or a false fact r
 - A note edit reaches the graph only on the next rebuild.
 - Edge invalidation on `now X (previously Y)` is untested.
 - Private captures never reach the graph.
-- Relate 1.0 is weeks old. Versions stay pinned; expect API changes before 2.0. The fallback is a Neo4j 5.26 or later server through Graphiti's Neo4j driver.
+- Relate 1.0 was released in November 2026. Versions stay pinned; expect API changes before 2.0. The fallback is a Neo4j 5.26 or later server through Graphiti's Neo4j driver.
 
 ## Usage
 

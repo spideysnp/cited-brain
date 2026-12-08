@@ -14,7 +14,7 @@ Do NOT load: any shelf, any earlier capture, `_private/` unless the owner said p
 2. Copy `../../_templates/capture.md` to `output/YYYY-MM-DD-HHMM-short-slug.md`. If the owner said private, write it to `../../_private/captures/` with the same name.
 3. Paste the owner's words verbatim under the heading. No summary, no cleanup. Drop anything that rules.md says never to store.
 4. Set `captured` to today's date. Leave `status: new`.
-5. Run `python -I _tools/index.py stages/01_capture/output` from the workspace root.
+5. Run `uv run python -I _tools/index.py stages/01_capture/output` from the workspace root.
 6. Reply with the word "captured" and the file name. Nothing else.
 
 ## Outputs

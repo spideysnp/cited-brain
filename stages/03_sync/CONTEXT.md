@@ -11,7 +11,7 @@ Do NOT load: `_private/`, any note in full, the graph file. Scripts do the readi
 
 ## Process
 1. Run only after the owner has read the latest `../02_sort/output/sort-report.md`.
-2. Check Ollama is running: `ollama list` shows the models in `_graph/.env`. If not, stop and say so.
+2. Check Ollama is running: `ollama list` shows the models in `_graph/.env`, or the defaults `cited-brain-qwen2.5:7b` and `nomic-embed-text`. If not, stop and say so.
 3. From the workspace root, run `uv run python -I _tools/sync.py`. It skips captures already in the graph.
 4. Run `uv run python -I _tools/gate.py`.
 5. Reply with the last line of each script. Nothing else.

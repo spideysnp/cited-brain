@@ -48,5 +48,5 @@ Follow current open-source practice. Push only when the owner says so.
 - One logical change per commit. Captures and notes (`docs(capture): ...`, `docs(sort): ...`) go apart from code.
 - An AI-written commit ends with a `Co-Authored-By:` trailer naming the model.
 - Never skip hooks (`--no-verify`). The gitleaks pre-commit hook scans every commit.
-- New Python: type hints, a pytest test for new logic, dependencies pinned in `uv.lock`. Check any new dependency for telemetry first.
+- New Python: match the existing untyped style in `_tools/`, a pytest test for new logic, dependencies pinned in `uv.lock`. Check any new dependency for telemetry first.
 - Copied code keeps its license: record source, commit and license text in `THIRD_PARTY_NOTICES.md`.
