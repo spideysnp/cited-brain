@@ -119,7 +119,7 @@ The exact JSON shape is the owner's. It must:
 3. Write the owner as `owner`, never "I".
 4. Contain nothing that is absent from the cited note lines.
 
-A capture with zero citing lines is skipped and listed in `sync-report.md` as unsorted.
+A capture with zero citing lines is skipped and listed in `sync-report.md` under "Skipped (no citing note lines)".
 
 Rebuild: delete `_graph/cited-brain.rl`, rerun sync. Nothing is lost, and a rebuild picks up every note correction made since the last one.
 

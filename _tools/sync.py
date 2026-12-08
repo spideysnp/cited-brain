@@ -96,10 +96,11 @@ async def existing_names(driver):
     return {e.name for e in await EpisodicNode.get_by_group_ids(driver, [eg.GROUP_ID])}
 
 
-def report(synced, skipped, failed):
+def report(synced, already, skipped, failed):
+    """Rewritten every run: it covers the latest run only. `already` counts captures in the graph before it."""
     eg.SYNC_OUT.mkdir(parents=True, exist_ok=True)
     lines = [f"# sync-report - {datetime.now(eg.TZ):%Y-%m-%d %H:%M}", "",
-             f"synced {len(synced)}, skipped {len(skipped)}, failed {len(failed)}", ""]
+             f"synced {len(synced)}, already in graph {already}, skipped {len(skipped)}, failed {len(failed)}", ""]
     lines += ["## Synced"] + [f"- {n}" for n in synced] + [""]
     lines += ["## Skipped (no citing note lines)"] + [f"- {n}" for n in skipped] + [""]
     lines += ["## Failed (retried next run)"] + [f"- {n}: {err}" for n, err in failed]
@@ -120,9 +121,11 @@ async def main(dry_run):
 async def run(g, dry_run, EpisodeType):
     done = set() if dry_run else await existing_names(g.driver)
     synced, skipped, failed = [], [], []
+    already = 0
     for path in eg.sorted_captures():
         name = eg.rel(path)
         if name in done:                               # the capture path is the key
+            already += 1
             continue
         try:
             parsed = parse_capture(path)
@@ -145,8 +148,8 @@ async def run(g, dry_run, EpisodeType):
         except Exception as err:  # log, keep going: a failure must be counted, never swallowed
             failed.append((name, f"{type(err).__name__}: {err}"))
     if not dry_run:
-        report(synced, skipped, failed)
-    print(f"synced {len(synced)}, skipped {len(skipped)}, failed {len(failed)}")
+        report(synced, already, skipped, failed)
+    print(f"synced {len(synced)}, already in graph {already}, skipped {len(skipped)}, failed {len(failed)}")
     return 1 if failed else 0
 
 
