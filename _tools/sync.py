@@ -15,7 +15,7 @@ from datetime import datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import edd_graph as eg  # noqa: E402  (sets telemetry off before Graphiti loads)
+import cited_brain_graph as eg  # noqa: E402  (sets telemetry off before Graphiti loads)
 from schema import EDGE_TYPE_MAP, EDGE_TYPES, ENTITY_TYPES  # noqa: E402
 
 
@@ -136,7 +136,7 @@ async def run(g, dry_run, EpisodeType):
                 continue
             await g.add_episode(                       # one at a time, oldest first
                 name=name, episode_body=body, source=EpisodeType.json,
-                source_description="edd capture", reference_time=eg.capture_time(path),
+                source_description="cited-brain capture", reference_time=eg.capture_time(path),
                 group_id=eg.GROUP_ID, entity_types=ENTITY_TYPES,
                 edge_types=EDGE_TYPES, edge_type_map=EDGE_TYPE_MAP,
                 custom_extraction_instructions=EXTRACTION_RULES,

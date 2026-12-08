@@ -1,16 +1,16 @@
 """Shared plumbing for sync.py, gate.py and retrieve.py: paths, keys, and the Graphiti connection.
 
 Nothing here decides what a fact means. Configuration comes from _graph/.env (gitignored):
-    EDD_LLM_URL      default http://localhost:11434/v1   (Ollama's OpenAI-compatible endpoint)
-    EDD_LLM_MODEL    default edd-qwen2.5:7b  (qwen2.5:7b with a 16k context; see _graph.Modelfile)
-    EDD_LLM_MAX_TOKENS default 4096       (cap per answer, so a runaway answer cannot fill the context)
-    EDD_EMBED_MODEL  default nomic-embed-text
-    EDD_EMBED_DIM    default 768
-    EDD_OUTPUT_MODE  default json_schema  (constrained decoding; json_object only if Ollama refuses it)
+    CITED_BRAIN_LLM_URL      default http://localhost:11434/v1   (Ollama's OpenAI-compatible endpoint)
+    CITED_BRAIN_LLM_MODEL    default cited-brain-qwen2.5:7b  (qwen2.5:7b with a 16k context; see _graph.Modelfile)
+    CITED_BRAIN_LLM_MAX_TOKENS default 4096       (cap per answer, so a runaway answer cannot fill the context)
+    CITED_BRAIN_EMBED_MODEL  default nomic-embed-text
+    CITED_BRAIN_EMBED_DIM    default 768
+    CITED_BRAIN_OUTPUT_MODE  default json_schema  (constrained decoding; json_object only if Ollama refuses it)
 """
 import os
 
-# Graphiti reports usage by default. edd sends nothing anywhere: force it off before any import.
+# Graphiti reports usage by default. cited-brain sends nothing anywhere: force it off before any import.
 os.environ["GRAPHITI_TELEMETRY_ENABLED"] = "false"
 
 import re
@@ -22,9 +22,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CAPTURES = ROOT / "stages" / "01_capture" / "output"
 SYNC_OUT = ROOT / "stages" / "03_sync" / "output"
 GRAPH_DIR = ROOT / "_graph"
-GRAPH_FILE = GRAPH_DIR / "edd.rl"
+GRAPH_FILE = GRAPH_DIR / "cited-brain.rl"
 SHELVES = ("areas", "people", "topics")
-GROUP_ID = "edd"
+GROUP_ID = "cited-brain"
 TZ = ZoneInfo("America/Chicago")
 STAMP = re.compile(r"^(\d{4}-\d{2}-\d{2}-\d{4})-")
 
@@ -40,7 +40,7 @@ def load_env():
 
 
 def rel(path):
-    """Capture path relative to edd/, with forward slashes: the episode name and provenance key."""
+    """Capture path relative to cited-brain/, with forward slashes: the episode name and provenance key."""
     return Path(path).resolve().relative_to(ROOT).as_posix()
 
 
@@ -105,21 +105,21 @@ async def connect(driver=None, llm=None, embedder=None):
     from graphiti_core.llm_client.openai_generic_client import OpenAIGenericClient
 
     load_env()
-    url = os.environ.get("EDD_LLM_URL", "http://localhost:11434/v1")
+    url = os.environ.get("CITED_BRAIN_LLM_URL", "http://localhost:11434/v1")
     if llm is None:
-        model = os.environ.get("EDD_LLM_MODEL", "edd-qwen2.5:7b")
+        model = os.environ.get("CITED_BRAIN_LLM_MODEL", "cited-brain-qwen2.5:7b")
         llm = OpenAIGenericClient(
             LLMConfig(api_key="ollama", model=model, small_model=model, base_url=url),
-            max_tokens=int(os.environ.get("EDD_LLM_MAX_TOKENS", "4096")),   # Graphiti's default is 16384
-            structured_output_mode=os.environ.get("EDD_OUTPUT_MODE", "json_schema"),
+            max_tokens=int(os.environ.get("CITED_BRAIN_LLM_MAX_TOKENS", "4096")),   # Graphiti's default is 16384
+            structured_output_mode=os.environ.get("CITED_BRAIN_OUTPUT_MODE", "json_schema"),
         )
     if embedder is None:
         embedder = OpenAIEmbedder(OpenAIEmbedderConfig(
             api_key="ollama", base_url=url,
-            embedding_model=os.environ.get("EDD_EMBED_MODEL", "nomic-embed-text"),
-            embedding_dim=int(os.environ.get("EDD_EMBED_DIM", "768")),
+            embedding_model=os.environ.get("CITED_BRAIN_EMBED_MODEL", "nomic-embed-text"),
+            embedding_dim=int(os.environ.get("CITED_BRAIN_EMBED_DIM", "768")),
         ))
-    rerank = type("EddNoRerank", (NoRerank, CrossEncoderClient), {})()
+    rerank = type("CitedBrainNoRerank", (NoRerank, CrossEncoderClient), {})()
     g = Graphiti(graph_driver=driver or await open_driver(), llm_client=llm,
                  embedder=embedder, cross_encoder=rerank)
     await g.build_indices_and_constraints()

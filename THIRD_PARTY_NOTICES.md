@@ -1,6 +1,6 @@
 # Third-party notices
 
-edd includes code from other projects. Each keeps its own license, reproduced below.
+cited-brain includes code from other projects. Each keeps its own license, reproduced below.
 
 ## icm-architect
 

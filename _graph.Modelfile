@@ -1,5 +1,5 @@
-# Ollama model for edd's graph extraction: qwen2.5:7b with room for Graphiti's prompts.
+# Ollama model for cited-brain's graph extraction: qwen2.5:7b with room for Graphiti's prompts.
 # At Ollama's default 4096-token context, extraction answers were cut off (first sync, 2026-12-06).
-# Create once, from the workspace root:  ollama create edd-qwen2.5:7b -f _graph.Modelfile
+# Create once, from the workspace root:  ollama create cited-brain-qwen2.5:7b -f _graph.Modelfile
 FROM qwen2.5:7b
 PARAMETER num_ctx 16384

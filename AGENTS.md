@@ -1,6 +1,6 @@
-# edd
+# cited-brain
 
-edd is the owner's second brain. Everything the owner says is captured verbatim, then sorted into linked notes. Plain markdown; any agent can read it.
+cited-brain is the owner's second brain. Everything the owner says is captured verbatim, then sorted into linked notes. Plain markdown; any agent can read it.
 
 ## Where things live
 
@@ -29,7 +29,7 @@ edd is the owner's second brain. Everything the owner says is captured verbatim,
 | the owner says "sync", or a sort report was just read | [03_sync](stages/03_sync/CONTEXT.md) | both scripts report |
 | the owner asks about themselves | the three shelf `_index.md` files, then one note | the answer |
 | that question spans people, areas or time, or the indexes did not answer it | `uv run python -I _tools/retrieve.py ask "<question>"`, then open the notes citing the captures it lists | the answer, citing captures |
-| the owner asks why edd believes something | `retrieve.py provenance <id>` | the capture and note lines |
+| the owner asks why cited-brain believes something | `retrieve.py provenance <id>` | the capture and note lines |
 | asked for status | `stages/01_capture/output/_index.md` | the count of `status: new` |
 
 Shelf indexes: [areas](areas/_index.md), [people](people/_index.md), [topics](topics/_index.md).
@@ -38,7 +38,7 @@ Shelf indexes: [areas](areas/_index.md), [people](people/_index.md), [topics](to
 
 Captures are never edited. Every note line cites the capture it came from. The graph points to files; answers come from the files.
 
-Log every question the owner asks edd, and whether the indexes or `retrieve.py` answered it, in `stages/03_sync/output/questions.md`. That log decides whether the graph earns its keep.
+Log every question the owner asks cited-brain, and whether the indexes or `retrieve.py` answered it, in `stages/03_sync/output/questions.md`. That log decides whether the graph earns its keep.
 
 ## Commits and code
 

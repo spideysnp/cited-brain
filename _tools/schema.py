@@ -1,4 +1,4 @@
-"""edd graph schema: the closed list of entity and edge types handed to Graphiti.
+"""cited-brain graph schema: the closed list of entity and edge types handed to Graphiti.
 
 Mirrors _shared/graph-schema.md. Change both together; gate.py does not check drift.
 """

@@ -1,11 +1,11 @@
-# Contributing to edd
+# Contributing to cited-brain
 
-edd is a public repo with one maintainer. This guide is for anyone, human or agent, who proposes a change. Agents also follow [AGENTS.md](AGENTS.md).
+cited-brain is a public repo with one maintainer. This guide is for anyone, human or agent, who proposes a change. Agents also follow [AGENTS.md](AGENTS.md).
 
 ## Before you start
 - Set up once with [README.md](README.md), including `git config core.hooksPath .githooks` so every commit is scanned for secrets.
 - Read [AGENTS.md](AGENTS.md) for where things live and [_shared/rules.md](_shared/rules.md) for what is never stored.
-- Zero telemetry is a hard rule. Check any new dependency for telemetry before adding it, and switch it off in code the way `_tools/edd_graph.py` does for Graphiti.
+- Zero telemetry is a hard rule. Check any new dependency for telemetry before adding it, and switch it off in code the way `_tools/cited_brain_graph.py` does for Graphiti.
 
 ## What goes where
 - This repo holds the engine and one sample capture. Real captures and notes belong in a private copy ([Your notes](README.md#your-notes)), never in a pull request here.
@@ -30,4 +30,4 @@ edd is a public repo with one maintainer. This guide is for anyone, human or age
 Use the forms under **New issue**. Never paste captures, notes, personal details or secrets into an issue. Paste the command, its error output and versions instead. Report a security problem through [SECURITY.md](SECURITY.md), not an issue.
 
 ## License
-edd is licensed under MIT; see [LICENSE](LICENSE). A contribution falls under the same license. Copied code keeps its own license, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+cited-brain is licensed under MIT; see [LICENSE](LICENSE). A contribution falls under the same license. Copied code keeps its own license, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

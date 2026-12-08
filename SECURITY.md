@@ -8,7 +8,7 @@ Only `main` receives fixes.
 
 Report privately through GitHub: on this repository open **Security**, then **Report a vulnerability**. Do not open a public issue.
 
-Say what you ran, what happened and what you expected. Never include real captures, notes or secrets. edd has one maintainer, so replies are best effort.
+Say what you ran, what happened and what you expected. Never include real captures, notes or secrets. cited-brain has one maintainer, so replies are best effort.
 
 ## In scope
 

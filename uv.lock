@@ -84,7 +84,7 @@ wheels = [
 ]
 
 [[package]]
-name = "edd"
+name = "cited-brain"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

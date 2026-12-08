@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only retrieval over the edd graph. Four fixed queries; no free-form Cypher.
+"""Read-only retrieval over the cited-brain graph. Four fixed queries; no free-form Cypher.
 
     uv run python -I _tools/retrieve.py ask "what is my job search status"
     uv run python -I _tools/retrieve.py entity sam
@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import edd_graph as eg  # noqa: E402
+import cited_brain_graph as eg  # noqa: E402
 
 LIMIT = 10  # about 10 facts keeps one retrieval inside the 8,000 token load budget
 

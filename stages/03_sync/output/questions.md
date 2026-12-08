@@ -1,6 +1,6 @@
 # Question log
 
-Every question asked of edd, and whether the shelf indexes or `retrieve.py ask` answered it. This log decides whether the graph earns its keep (see `AGENTS.md`).
+Every question asked of cited-brain, and whether the shelf indexes or `retrieve.py ask` answered it. This log decides whether the graph earns its keep (see `AGENTS.md`).
 
 How to score:
 - **indexes**: shelf `_index.md` files, then one note. Yes if the note holds the answer.
@@ -8,7 +8,7 @@ How to score:
 
 ## 2026-12-06 - test run on sample data (handoff step 10)
 
-Asked by Claude at the owner's request, not by the owner. The graph holds one capture: 21 Adventure Time facts in one note (`topics/adventure-time.md`), extracted by `edd-qwen2.5:7b`.
+Asked by Claude at the owner's request, not by the owner. The graph holds one capture: 21 Adventure Time facts in one note (`topics/adventure-time.md`), extracted by `cited-brain-qwen2.5:7b`.
 
 | # | Type | Question | Expected | Indexes | retrieve.py ask |
 |---|---|---|---|---|---|

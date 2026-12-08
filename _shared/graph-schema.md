@@ -99,18 +99,18 @@ EDGE_TYPE_MAP = {
 |---|---|---|
 | input | captures in `stages/01_capture/output/` with `status: sorted`, plus every note line in `areas/ people/ topics/` that cites that capture | sort is the review gate |
 | never | `_private/`, `_index.md`, note lines with no capture citation | privacy; provenance |
-| episode `name` | capture path relative to `edd/` | the provenance key |
+| episode `name` | capture path relative to `cited-brain/` | the provenance key |
 | idempotency | sync skips a capture whose path is already an episode name | Graphiti's `uuid` argument loads an existing episode, so it cannot set a new one |
-| `group_id` | `edd` | one partition |
+| `group_id` | `cited-brain` | one partition |
 | `reference_time` | the `YYYY-MM-DD-HHMM` in the file name, America/Chicago | event time, not sync time |
-| `source_description` | `edd capture` | |
+| `source_description` | `cited-brain capture` | |
 | order | ascending by file name, one `await` at a time | Graphiti requires sequential episodes |
 | `source` | `EpisodeType.json` | structured input for a 7B model |
-| extractor | `edd-qwen2.5:7b` from `_graph.Modelfile`: 16k context; answers capped at 4096 tokens | at Ollama's default 4096 context, answers were cut off |
+| extractor | `cited-brain-qwen2.5:7b` from `_graph.Modelfile`: 16k context; answers capped at 4096 tokens | at Ollama's default 4096 context, answers were cut off |
 | `custom_extraction_instructions` | `EXTRACTION_RULES` in `sync.py`: English only, names spelled as in the episode | qwen2.5 wrote a fact in Chinese on the first sync |
 | `episode_body` | **the owner's design**, within the rules below | |
 | on failure | log the path and error to `stages/03_sync/output/sync-report.md`, continue | next run retries it |
-| check | sorted capture count equals episode count in group `edd` | `gate.py` |
+| check | sorted capture count equals episode count in group `cited-brain` | `gate.py` |
 
 ## Episode body rules
 The exact JSON shape is the owner's. It must:
@@ -121,7 +121,7 @@ The exact JSON shape is the owner's. It must:
 
 A capture with zero citing lines is skipped and listed in `sync-report.md` as unsorted.
 
-Rebuild: delete `_graph/edd.rl`, rerun sync. Nothing is lost, and a rebuild picks up every note correction made since the last one.
+Rebuild: delete `_graph/cited-brain.rl`, rerun sync. Nothing is lost, and a rebuild picks up every note correction made since the last one.
 
 ## Dropped from the earlier plan
 - `relates:` in templates and `aliases:` on person. Sync reads fact lines only, so note frontmatter never reaches the graph. Graphiti's own entity resolution replaces aliases.

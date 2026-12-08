@@ -1,4 +1,4 @@
-# edd
+# cited-brain
 
 A second brain in plain markdown, with a local graph that traces every answer back to the words it came from.
 
@@ -9,7 +9,7 @@ A second brain in plain markdown, with a local graph that traces every answer ba
 ![Telemetry off](https://img.shields.io/badge/telemetry-off-555555)
 [![License MIT](https://img.shields.io/badge/license-MIT-7fcff5)](LICENSE)
 
-edd is the owner's second brain. The owner talks; an agent saves the words verbatim as a capture, then files each fact as one line in a linked markdown note that cites the capture. A local graph indexes the notes for questions that span people, areas and time: Graphiti extracts entities and facts with a 7B model in Ollama and stores them in one file through [Relate](https://github.com/relatedb/relate), Neo4j's embedded graph database. Every graph fact points to its episode, and every episode to its capture, so each answer traces to what the owner said. The files are canonical. The graph can be deleted and rebuilt at any time, and nothing leaves the machine.
+cited-brain is the owner's second brain. The owner talks; an agent saves the words verbatim as a capture, then files each fact as one line in a linked markdown note that cites the capture. A local graph indexes the notes for questions that span people, areas and time: Graphiti extracts entities and facts with a 7B model in Ollama and stores them in one file through [Relate](https://github.com/relatedb/relate), Neo4j's embedded graph database. Every graph fact points to its episode, and every episode to its capture, so each answer traces to what the owner said. The files are canonical. The graph can be deleted and rebuilt at any time, and nothing leaves the machine.
 
 **Status:** the first measured sync, on a 21-fact sample capture, kept 15 facts right, 2 wrong and 4 missing. On 10 test questions, `retrieve.py ask` answered 5 fully against 10 for the shelf indexes. See [Status](#status).
 
@@ -21,35 +21,35 @@ Requirements:
 
 - macOS on Apple silicon, tested on a 16 GB M3. Ollama runs natively: inside Docker on a Mac it cannot use the GPU.
 - [Homebrew](https://brew.sh), [uv](https://docs.astral.sh/uv/) (uv installs Python 3.12 if the machine lacks it), [Ollama](https://ollama.com), and [gitleaks](https://github.com/gitleaks/gitleaks) 8.19 or later
-- No Neo4j server, Docker or Java: Relate runs inside Python and keeps the graph in `_graph/edd.rl`
+- No Neo4j server, Docker or Java: Relate runs inside Python and keeps the graph in `_graph/cited-brain.rl`
 
 ```bash
 brew install uv ollama gitleaks
 brew services start ollama
 ollama pull qwen2.5:7b
 ollama pull nomic-embed-text
-git clone https://github.com/spideysnp/edd.git
-cd edd
-ollama create edd-qwen2.5:7b -f _graph.Modelfile
+git clone https://github.com/spideysnp/cited-brain.git
+cd cited-brain
+ollama create cited-brain-qwen2.5:7b -f _graph.Modelfile
 git config core.hooksPath .githooks
 uv sync
 uv run python -I _tools/sync.py --dry-run
 ```
 
-`ollama create` builds `edd-qwen2.5:7b`, the same model with a 16k context; at Ollama's default 4096 tokens, extraction answers get cut off. `core.hooksPath` turns on the secret scan for every commit. `uv sync` creates `.venv/` with the versions pinned in `uv.lock`. The dry run prints each episode without touching the graph. To change models, `mkdir -p _graph && cp _graph.env.example _graph/.env` and edit the copy.
+`ollama create` builds `cited-brain-qwen2.5:7b`, the same model with a 16k context; at Ollama's default 4096 tokens, extraction answers get cut off. `core.hooksPath` turns on the secret scan for every commit. `uv sync` creates `.venv/` with the versions pinned in `uv.lock`. The dry run prints each episode without touching the graph. To change models, `mkdir -p _graph && cp _graph.env.example _graph/.env` and edit the copy.
 
 ## Your notes
 
 This repository is public, so it holds no one's real notes. Keep your captures and notes in a private copy that shares this history, so engine updates still merge. Do not use the Fork button: a fork of a public repository cannot be private.
 
 ```bash
-gh repo create edd-notes --private
-git clone --bare https://github.com/spideysnp/edd.git
-git -C edd.git push --mirror https://github.com/YOU/edd-notes.git
-rm -rf edd.git
-git clone https://github.com/YOU/edd-notes.git
-cd edd-notes
-git remote add engine https://github.com/spideysnp/edd.git
+gh repo create cited-brain-notes --private
+git clone --bare https://github.com/spideysnp/cited-brain.git
+git -C cited-brain.git push --mirror https://github.com/YOU/cited-brain-notes.git
+rm -rf cited-brain.git
+git clone https://github.com/YOU/cited-brain-notes.git
+cd cited-brain-notes
+git remote add engine https://github.com/spideysnp/cited-brain.git
 ```
 
 Replace `YOU` with your GitHub user. Pull engine updates with `git pull engine main`, and never push the private copy to `engine`. To drop the sample from your graph, delete `topics/adventure-time.md` and its capture, then rebuild.
@@ -75,8 +75,8 @@ flowchart LR
     capture -.->|"owner says private"| private["_private/<br/>gitignored, never synced"]
     notes -->|"sync.py"| episode["03_sync<br/>one JSON episode per capture"]
     episode --> graphiti["Graphiti"]
-    graphiti <-->|"extract and embed"| ollama["Ollama<br/>edd-qwen2.5:7b<br/>nomic-embed-text"]
-    graphiti -->|"Cypher"| relate[("_graph/edd.rl<br/>Relate by Neo4j")]
+    graphiti <-->|"extract and embed"| ollama["Ollama<br/>cited-brain-qwen2.5:7b<br/>nomic-embed-text"]
+    graphiti -->|"Cypher"| relate[("_graph/cited-brain.rl<br/>Relate by Neo4j")]
     relate -->|"retrieve.py"| answer["Answer<br/>fact, episode, capture"]
     notes -->|"shelf _index.md"| answer
 ```
@@ -122,7 +122,7 @@ Anything else stays a plain entity with a free-form relation name.
 | `sync.py` | One episode per sorted capture, added oldest first; `--dry-run` prints the episodes |
 | `gate.py` | Checks one episode per cited sorted capture, and nothing else in the graph |
 | `retrieve.py` | Four fixed read-only queries: `ask`, `entity`, `history`, `provenance`. No model-written Cypher |
-| `edd_graph.py` | Paths, Chicago time, the Ollama and Relate connection, telemetry off |
+| `cited_brain_graph.py` | Paths, Chicago time, the Ollama and Relate connection, telemetry off |
 | `schema.py` | Graph types as Pydantic models |
 | `index.py` | Writes `_index.md` for a folder |
 | `links.py` | Reports broken links; `--graph FILE` writes the link graph |
@@ -142,7 +142,7 @@ One sample capture of 21 Adventure Time facts, written by Claude at the owner's 
 | Time | 443 s | 217 s |
 | `gate.py` | pass | pass |
 
-Ollama served `qwen2.5:7b` with a 4096-token context. Graphiti's prompts run about 2,500 tokens and allow 16,384-token answers, so one answer filled the window and Ollama discarded the instructions. The fix: `_graph.Modelfile` sets a 16k context, `EDD_LLM_MAX_TOKENS` caps each answer at 4096, and `EXTRACTION_RULES` asks for English.
+Ollama served `qwen2.5:7b` with a 4096-token context. Graphiti's prompts run about 2,500 tokens and allow 16,384-token answers, so one answer filled the window and Ollama discarded the instructions. The fix: `_graph.Modelfile` sets a 16k context, `CITED_BRAIN_LLM_MAX_TOKENS` caps each answer at 4096, and `EXTRACTION_RULES` asks for English.
 
 ### Questions
 
@@ -180,7 +180,7 @@ uv run python -I _tools/retrieve.py provenance <edge id>     # the id ends each 
 Rebuild after a batch of note corrections. Nothing is lost:
 
 ```bash
-rm _graph/edd.rl
+rm _graph/cited-brain.rl
 uv run python -I _tools/sync.py
 uv run python -I _tools/gate.py
 ```
@@ -192,7 +192,7 @@ uv run python -I _tools/links.py --graph graph.jsonl
 uv run python -I _tools/viz.py graph.jsonl
 ```
 
-If sync fails with a `response_format` error, set `EDD_OUTPUT_MODE=json_object` in `_graph/.env`.
+If sync fails with a `response_format` error, set `CITED_BRAIN_OUTPUT_MODE=json_object` in `_graph/.env`.
 
 ## Reference
 
@@ -211,18 +211,18 @@ If sync fails with a `response_format` error, set `EDD_OUTPUT_MODE=json_object` 
 <details>
 <summary><strong>Configuration</strong></summary>
 
-`_graph/.env` is optional and gitignored; copy [`_graph.env.example`](_graph.env.example). Every value has a default in `_tools/edd_graph.py`.
+`_graph/.env` is optional and gitignored; copy [`_graph.env.example`](_graph.env.example). Every value has a default in `_tools/cited_brain_graph.py`.
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `EDD_LLM_URL` | `http://localhost:11434/v1` | Ollama's OpenAI-compatible endpoint |
-| `EDD_LLM_MODEL` | `edd-qwen2.5:7b` | extraction model, built from `_graph.Modelfile` |
-| `EDD_LLM_MAX_TOKENS` | `4096` | cap per answer, so a runaway answer cannot fill the context |
-| `EDD_EMBED_MODEL` | `nomic-embed-text` | embedding model |
-| `EDD_EMBED_DIM` | `768` | embedding size |
-| `EDD_OUTPUT_MODE` | `json_schema` | constrained decoding; `json_object` only if Ollama refuses it |
+| `CITED_BRAIN_LLM_URL` | `http://localhost:11434/v1` | Ollama's OpenAI-compatible endpoint |
+| `CITED_BRAIN_LLM_MODEL` | `cited-brain-qwen2.5:7b` | extraction model, built from `_graph.Modelfile` |
+| `CITED_BRAIN_LLM_MAX_TOKENS` | `4096` | cap per answer, so a runaway answer cannot fill the context |
+| `CITED_BRAIN_EMBED_MODEL` | `nomic-embed-text` | embedding model |
+| `CITED_BRAIN_EMBED_DIM` | `768` | embedding size |
+| `CITED_BRAIN_OUTPUT_MODE` | `json_schema` | constrained decoding; `json_object` only if Ollama refuses it |
 
-The time zone (America/Chicago) and the graph partition (`edd`) live in code. Graphiti telemetry is forced off in code and has no switch.
+The time zone (America/Chicago) and the graph partition (`cited-brain`) live in code. Graphiti telemetry is forced off in code and has no switch.
 
 </details>
 
@@ -248,7 +248,7 @@ The time zone (America/Chicago) and the graph partition (`edd`) live in code. Gr
 - `_private/` is gitignored. Private captures and notes are never committed and never synced, and public notes never link into them.
 - Passwords, API keys, ID numbers, and card or bank account numbers are never stored ([_shared/rules.md](_shared/rules.md)).
 - The gitleaks pre-commit hook scans every commit. Never pass `--no-verify`.
-- Both models run in local Ollama. Graphiti reports usage by default; `_tools/edd_graph.py` forces it off before Graphiti loads. Relate showed no telemetry in a scan of its package.
+- Both models run in local Ollama. Graphiti reports usage by default; `_tools/cited_brain_graph.py` forces it off before Graphiti loads. Relate showed no telemetry in a scan of its package.
 - This repository is public. Real captures and notes belong in a private copy ([Your notes](#your-notes)).
 - Commits use the GitHub noreply email. Push only when the owner says so.
 - Report a security problem through [SECURITY.md](SECURITY.md), not a public issue.
@@ -258,7 +258,7 @@ The time zone (America/Chicago) and the graph partition (`edd`) live in code. Gr
 ```text
 .githooks/                 gitleaks pre-commit hook
 .github/ISSUE_TEMPLATE/    bug and idea issue forms
-_graph/                    gitignored: the graph file edd.rl and .env
+_graph/                    gitignored: the graph file cited-brain.rl and .env
 _private/                  gitignored: private captures and notes
 _shared/                   rules.md (filing, privacy), graph-schema.md (types, sync contract)
 _templates/                blank capture, area, person and topic notes
@@ -274,7 +274,7 @@ stages/03_sync/            contract; output/ holds sync-report.md and questions.
 | `AGENTS.md` | Agent map, routing table, commit rules |
 | `CLAUDE.md` | One-line pointer to `AGENTS.md` |
 | `CONTEXT.md` | The pipeline in one table |
-| `_graph.Modelfile` | Builds `edd-qwen2.5:7b` with a 16k context |
+| `_graph.Modelfile` | Builds `cited-brain-qwen2.5:7b` with a 16k context |
 | `_graph.env.example` | Model and endpoint settings |
 | `pyproject.toml`, `uv.lock` | Pinned environment |
 

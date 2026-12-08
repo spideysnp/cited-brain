@@ -17,11 +17,11 @@ Do NOT load: `_private/`, any note in full, the graph file. Scripts do the readi
 5. Reply with the last line of each script. Nothing else.
 
 ## Outputs
-- new episodes, entities and edges -> `../../_graph/edd.rl` (gitignored)
+- new episodes, entities and edges -> `../../_graph/cited-brain.rl` (gitignored)
 - `sync-report.md` -> `output/`: synced, skipped, failed
 
 ## Check
 A script does it: `gate.py` exits 0 when every cited sorted capture has exactly one episode and no episode lacks a capture. A failed capture stays listed in `sync-report.md` and retries on the next run.
 
 ## Rebuild
-Delete `../../_graph/edd.rl` and rerun step 3. Do this after any batch of note corrections. Nothing is lost.
+Delete `../../_graph/cited-brain.rl` and rerun step 3. Do this after any batch of note corrections. Nothing is lost.
